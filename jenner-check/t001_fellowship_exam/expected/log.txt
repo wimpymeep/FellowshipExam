@@ -1,0 +1,1046 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Stand-in input files: the exam reads the StatCan LFS PUMF (concordance csv + pub0122..pub0922.csv),
+5             which are not in the repo. These small files mimic their layout so the script's own steps can run. */
+6          data _null_;
+7          file "./LFS_PUMF_EPA_FGMD_variables.csv";
+8          put "hdr1,,,,,,,,,,,,,";
+9          put "hdr2,,,,,,,,,,,,,";
+10         put "hdr3,,,,,,,,,,,,,";
+11         put "hdr4,,,,,,,,,,,,,";
+12         put "hdr5,,,,,,,,,,,,,";
+13         put "hdr6,,,,,,,,,,,,,";
+14         put "hdr7,,,,,,,,,,,,,";
+15         put "hdr8,,,,,,,,,,,,,";
+16         put "hdr9,,,,,,,,,,,,,";
+17         put "hdr10,,,,,,,,,,,,,";
+18         put "hdr11,,,,,,,,,,,,,";
+19         put ",,,,SURVMNTH,,,,,,,,Survey month,";
+20         put ",,,,LFSSTAT,,,,,,,,Labour force status,";
+21         put ",,,,,,,,,,,1,Employed, at work,Occupe, au travail";
+22         put ",,,,,,,,,,,2,Employed, absent from work,Occupe, absent du travail";
+23         put ",,,,,,,,,,,3,Unemployed,Chomeur";
+24         put ",,,,,,,,,,,4,Not in labour force,Inactif";
+25         put ",,,,PROV,,,,,,,,Province,";
+26         put ",,,,,,,,,,,10,Newfoundland and Labrador,Terre-Neuve-et-Labrador";
+27         put ",,,,,,,,,,,24,Quebec,Quebec";
+28         put ",,,,,,,,,,,35,Ontario,Ontario";
+29         put ",,,,,,,,,,,46,Manitoba,Manitoba";
+30         put ",,,,,,,,,,,59,British Columbia,Colombie-Britannique";
+31         put ",,,,AGE_12,,,,,,,,Age in 12 groups,";
+32         put ",,,,,,,,,,,1,15 to 19 years,15 a 19 ans";
+33         put ",,,,,,,,,,,2,20 to 24 years,20 a 24 ans";
+34         put ",,,,,,,,,,,3,25 to 29 years,25 a 29 ans";
+35         put ",,,,,,,,,,,4,30 to 34 years,30 a 34 ans";
+36         put ",,,,SEX,,,,,,,,Sex,";
+37         put ",,,,,,,,,,,1,Male,Homme";
+38         put ",,,,,,,,,,,2,Female,Femme";
+39         put ",,,,EDUC,,,,,,,,Highest educational attainment,";
+40         put ",,,,,,,,,,,0,0 to 8 years,0 a 8 ans";
+41         put ",,,,,,,,,,,1,Some high school,Some secondaire";
+42         put ",,,,,,,,,,,2,High school graduate,Diplome secondaire";
+43         put ",,,,,,,,,,,3,Some postsecondary,Etudes postsecondaires partielles";
+44         put ",,,,,,,,,,,4,Postsecondary certificate or diploma,Certificat ou diplome postsecondaire";
+45         put ",,,,,,,,,,,5,Bachelors degree,Baccalaureat";
+46         put ",,,,,,,,,,,6,Above bachelors degree,Superieur au baccalaureat";
+47         put ",,,,NAICS_21,,,,,,,,Industry sector (21 groups),";
+48         put ",,,,,,,,,,,1,Agriculture,Agriculture";
+49         put ",,,,,,,,,,,2,Manufacturing,Fabrication";
+50         put ",,,,,,,,,,,3,Retail trade,Commerce de detail";
+51         put ",,,,,,,,,,,4,Health care and social assistance,Soins de sante";
+52         put ",,,,,,,,,,,5,Accommodation and food services,Hebergement et restauration";
+53         put ",,,,NOC_10,,,,,,,,Occupation (10 groups),";
+54         put ",,,,,,,,,,,A,Management,Gestion";
+55         put ",,,,,,,,,,,B,Business and finance,Affaires et finance";
+56         put ",,,,NOC_40,,,,,,,,Occupation (40 groups),";
+57         put ",,,,,,,,,,,1,Legislative and senior management,Cadres superieurs";
+58         put ",,,,,,,,,,,2,Specialized middle management,Cadres intermediaires";
+59         put ",,,,,,,,,,,3,Professional services,Services professionnels";
+60         put ",,,,,,,,,,,4,Sales and service,Ventes et services";
+61         put ",,,,FTPTMAIN,,,,,,,,Full- or part-time status,";
+62         put ",,,,,,,,,,,1,Full-time,Temps plein";
+63         put ",,,,,,,,,,,2,Part-time,Temps partiel";
+64         put ",,,,,,,,,,,6,Not applicable,Sans objet";
+65         run;
+NOTE: DATA _null_
+
+NOTE: Writing to file './LFS_PUMF_EPA_FGMD_variables.csv' (/tmp/work/r_18c6f6b52a4e4d59a14bfc2eca2f4fbe/LFS_PUMF_EPA_FGMD_variables.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+66
+67         data _null_;
+68         file "./pub0122.csv";
+69         put "SURVMNTH,LFSSTAT,PROV,AGE_12,SEX,EDUC,NAICS_21,NOC_10,NOC_40,COWMAIN,FTPTMAIN,WHYPT,AGE_6,FINALWT";
+70         put "1,3,35,1,1,4,,,,,6,,1,318";
+71         put "1,1,10,4,2,2,5,1,3,2,1,,,1075";
+72         put "1,1,46,4,1,0,3,1,3,1,1,,,586";
+73         put "1,1,24,3,2,5,3,1,4,2,2,3,3,908";
+74         put "1,1,46,2,1,6,2,2,1,1,2,7,2,948";
+75         put "1,1,59,1,2,2,2,2,3,2,1,,1,940";
+76         put "1,4,46,4,1,2,,,,,6,,,391";
+77         put "1,1,59,4,1,5,4,2,2,1,2,4,,457";
+78         put "1,1,24,2,1,0,5,1,1,1,1,,2,615";
+79         put "1,2,10,4,1,5,2,2,2,1,1,,,970";
+80         run;
+NOTE: DATA _null_
+
+NOTE: Writing to file './pub0122.csv' (/tmp/work/r_18c6f6b52a4e4d59a14bfc2eca2f4fbe/pub0122.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+81
+82         data _null_;
+83         file "./pub0222.csv";
+84         put "SURVMNTH,LFSSTAT,PROV,AGE_12,SEX,EDUC,NAICS_21,NOC_10,NOC_40,COWMAIN,FTPTMAIN,WHYPT,AGE_6,FINALWT";
+85         put "2,1,35,2,2,0,2,1,1,1,2,5,2,897";
+86         put "2,1,10,1,2,2,5,1,1,1,2,2,1,389";
+87         put "2,1,35,4,2,3,2,1,1,1,2,6,,402";
+88         put "2,1,35,2,1,4,1,1,2,1,1,,2,908";
+89         put "2,4,46,4,1,5,,,,,6,,,913";
+90         put "2,3,35,4,1,5,,,,,6,,,425";
+91         put "2,3,24,2,1,6,,,,,6,,2,887";
+92         put "2,1,46,3,1,6,2,2,1,1,2,4,3,1019";
+93         put "2,4,24,3,2,6,,,,,6,,3,654";
+94         put "2,1,59,2,2,0,4,1,4,1,1,,2,572";
+95         run;
+NOTE: DATA _null_
+
+NOTE: Writing to file './pub0222.csv' (/tmp/work/r_18c6f6b52a4e4d59a14bfc2eca2f4fbe/pub0222.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96
+97         data _null_;
+98         file "./pub0322.csv";
+99         put "SURVMNTH,LFSSTAT,PROV,AGE_12,SEX,EDUC,NAICS_21,NOC_10,NOC_40,COWMAIN,FTPTMAIN,WHYPT,AGE_6,FINALWT";
+100        put "3,1,59,3,2,5,5,1,4,2,1,,3,1122";
+101        put "3,4,46,3,1,3,,,,,6,,3,504";
+102        put "3,1,35,3,1,0,2,1,2,1,1,,3,856";
+103        put "3,3,46,2,1,5,,,,,6,,2,547";
+104        put "3,2,59,1,2,0,1,2,2,2,1,,1,999";
+105        put "3,1,10,4,1,3,4,2,2,2,1,,,876";
+106        put "3,1,46,4,2,1,3,2,4,2,1,,,488";
+107        put "3,3,46,4,1,1,,,,,6,,,721";
+108        put "3,3,24,3,2,6,,,,,6,,3,778";
+109        put "3,2,35,2,2,6,4,2,2,2,2,4,2,878";
+110        run;
+NOTE: DATA _null_
+
+NOTE: Writing to file './pub0322.csv' (/tmp/work/r_18c6f6b52a4e4d59a14bfc2eca2f4fbe/pub0322.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+111
+112        data _null_;
+113        file "./pub0422.csv";
+114        put "SURVMNTH,LFSSTAT,PROV,AGE_12,SEX,EDUC,NAICS_21,NOC_10,NOC_40,COWMAIN,FTPTMAIN,WHYPT,AGE_6,FINALWT";
+115        put "4,3,46,4,1,6,,,,,6,,,909";
+116        put "4,3,24,4,1,2,,,,,6,,,907";
+117        put "4,1,46,3,2,5,3,2,4,1,2,5,3,594";
+118        put "4,3,59,3,2,5,,,,,6,,3,1149";
+119        put "4,1,46,1,1,2,5,1,2,1,1,,1,705";
+120        put "4,1,46,1,1,4,2,1,1,2,1,,1,708";
+121        put "4,1,24,3,2,3,5,1,3,1,1,,3,322";
+122        put "4,1,59,1,1,0,5,2,2,2,1,,1,680";
+123        put "4,1,10,1,2,0,2,1,4,1,1,,1,877";
+124        put "4,1,35,1,2,1,3,2,2,2,2,1,1,642";
+125        run;
+NOTE: DATA _null_
+
+NOTE: Writing to file './pub0422.csv' (/tmp/work/r_18c6f6b52a4e4d59a14bfc2eca2f4fbe/pub0422.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+126
+127        data _null_;
+128        file "./pub0522.csv";
+129        put "SURVMNTH,LFSSTAT,PROV,AGE_12,SEX,EDUC,NAICS_21,NOC_10,NOC_40,COWMAIN,FTPTMAIN,WHYPT,AGE_6,FINALWT";
+130        put "5,3,59,2,2,5,,,,,6,,2,859";
+131        put "5,4,46,3,2,5,,,,,6,,3,1183";
+132        put "5,1,59,1,2,3,3,2,1,2,1,,1,715";
+133        put "5,3,35,4,1,0,,,,,6,,,1196";
+134        put "5,1,59,1,1,3,4,1,2,2,1,,1,1161";
+135        put "5,1,59,4,1,5,1,2,2,2,1,,,930";
+136        put "5,3,35,2,1,0,,,,,6,,2,921";
+137        put "5,2,46,1,1,5,2,2,3,2,1,,1,503";
+138        put "5,1,46,2,1,4,4,2,3,1,1,,2,949";
+139        put "5,1,10,2,2,5,2,2,2,2,1,,2,892";
+140        run;
+NOTE: DATA _null_
+
+NOTE: Writing to file './pub0522.csv' (/tmp/work/r_18c6f6b52a4e4d59a14bfc2eca2f4fbe/pub0522.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+141
+142        data _null_;
+143        file "./pub0622.csv";
+144        put "SURVMNTH,LFSSTAT,PROV,AGE_12,SEX,EDUC,NAICS_21,NOC_10,NOC_40,COWMAIN,FTPTMAIN,WHYPT,AGE_6,FINALWT";
+145        put "6,3,35,1,2,4,,,,,6,,1,927";
+146        put "6,4,59,1,2,5,,,,,6,,1,958";
+147        put "6,3,24,4,1,6,,,,,6,,,457";
+148        put "6,1,59,1,2,1,2,1,3,2,2,7,1,866";
+149        put "6,3,24,4,2,3,,,,,6,,,542";
+150        put "6,3,10,2,1,4,,,,,6,,2,674";
+151        put "6,1,10,4,2,1,4,2,1,1,1,,,399";
+152        put "6,2,10,3,2,4,2,1,3,1,1,,3,304";
+153        put "6,1,35,1,1,4,4,2,3,2,1,,1,832";
+154        put "6,2,35,3,2,0,5,1,1,2,2,7,3,982";
+155        run;
+NOTE: DATA _null_
+
+NOTE: Writing to file './pub0622.csv' (/tmp/work/r_18c6f6b52a4e4d59a14bfc2eca2f4fbe/pub0622.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+156
+157        data _null_;
+158        file "./pub0722.csv";
+159        put "SURVMNTH,LFSSTAT,PROV,AGE_12,SEX,EDUC,NAICS_21,NOC_10,NOC_40,COWMAIN,FTPTMAIN,WHYPT,AGE_6,FINALWT";
+160        put "7,1,35,2,1,2,5,2,1,2,1,,2,657";
+161        put "7,1,24,4,2,4,3,1,2,1,2,6,,712";
+162        put "7,1,35,4,2,3,4,2,4,1,2,7,,996";
+163        put "7,1,46,1,1,0,1,2,2,1,1,,1,1090";
+164        put "7,1,46,4,2,1,1,1,1,2,1,,,627";
+165        put "7,1,35,1,1,1,5,1,4,1,1,,1,510";
+166        put "7,1,10,1,1,0,2,1,1,2,2,7,1,589";
+167        put "7,1,10,1,1,2,3,1,2,1,2,5,1,507";
+168        put "7,1,10,3,1,6,3,2,3,2,1,,3,501";
+169        put "7,1,59,4,1,2,2,1,4,2,1,,,365";
+170        run;
+NOTE: DATA _null_
+
+NOTE: Writing to file './pub0722.csv' (/tmp/work/r_18c6f6b52a4e4d59a14bfc2eca2f4fbe/pub0722.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+171
+172        data _null_;
+173        file "./pub0822.csv";
+174        put "SURVMNTH,LFSSTAT,PROV,AGE_12,SEX,EDUC,NAICS_21,NOC_10,NOC_40,COWMAIN,FTPTMAIN,WHYPT,AGE_6,FINALWT";
+175        put "8,2,24,1,2,1,2,1,3,2,2,4,1,598";
+176        put "8,1,46,1,2,1,1,1,2,1,1,,1,626";
+177        put "8,1,46,4,1,5,4,2,1,1,1,,,776";
+178        put "8,4,59,2,2,5,,,,,6,,2,1074";
+179        put "8,1,46,2,1,3,5,1,3,1,1,,2,1030";
+180        put "8,1,35,3,2,4,3,2,3,1,2,7,3,928";
+181        put "8,1,10,1,2,2,2,1,2,2,1,,1,567";
+182        put "8,4,46,3,2,3,,,,,6,,3,759";
+183        put "8,4,35,1,2,6,,,,,6,,1,807";
+184        put "8,4,59,3,2,0,,,,,6,,3,817";
+185        run;
+NOTE: DATA _null_
+
+NOTE: Writing to file './pub0822.csv' (/tmp/work/r_18c6f6b52a4e4d59a14bfc2eca2f4fbe/pub0822.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+186
+187        data _null_;
+188        file "./pub0922.csv";
+189        put "SURVMNTH,LFSSTAT,PROV,AGE_12,SEX,EDUC,NAICS_21,NOC_10,NOC_40,COWMAIN,FTPTMAIN,WHYPT,AGE_6,FINALWT";
+190        put "9,2,24,2,2,1,5,1,3,1,2,6,2,624";
+191        put "9,1,10,3,1,0,5,2,1,2,1,,3,735";
+192        put "9,4,46,2,2,1,,,,,6,,2,701";
+193        put "9,2,24,1,1,5,3,1,1,2,2,1,1,781";
+194        put "9,1,24,2,2,0,3,2,2,2,1,,2,433";
+195        put "9,3,46,2,1,1,,,,,6,,2,459";
+196        put "9,3,35,1,2,2,,,,,6,,1,926";
+197        put "9,1,35,2,2,6,2,1,1,2,1,,2,958";
+198        put "9,1,46,4,1,0,1,2,3,1,1,,,685";
+199        put "9,3,59,2,2,4,,,,,6,,2,428";
+200        run;
+NOTE: DATA _null_
+
+NOTE: Writing to file './pub0922.csv' (/tmp/work/r_18c6f6b52a4e4d59a14bfc2eca2f4fbe/pub0922.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+201
+202
+203        /***************************************************************************************************************/
+204        /*Author Cory Ross                                                                                             */
+205        /*Data 3/12/2022                                                                                               */
+206        /*Fellowship Exam.sas                                                                                          */
+207        /*																											   */
+208        /*Written on SAS 9.4                                                                                           */
+209        /*																											   */
+210        /*This code performs the tasks as detailed in the document provided on 2/12/2022 for the Stream 2:             */
+211        /*Data Engineering exam.                                                                                       */
+212        /*																											   */
+213        /*This code requires that you have downloaded the 9 months of data for the Labour Force Survey located here:   */
+214        /*https://www150.statcan.gc.ca/n1/en/catalogue/71M0001X/                                                       */
+215        /*																											   */
+216        /*These need to be extracted into one directory on your PC and the location defined in the macro variable      */
+217        /*StartLocation.                                                                                               */
+218        /*																											   */
+219        /*The program is outlined in 5 sections following the design of the exam document.                             */
+220        /***************************************************************************************************************/
+221
+222        /*INPUT REQUIREMENTS*/
+223
+224        %let StartLocation = .;
+225
+226        /*TASK1*/
+227        /*Download JAN-SEPT data into the startlocation above from:*/
+228        /*https://www150.statcan.gc.ca/n1/en/catalogue/71M0001X/ */
+229
+230
+231        /*TASK2*/
+232        /*Transform the provided concordance file within the zipped PUMF into something usable*/
+233        /*Also who on labour is responsible for creating such a garbage layout?*/
+234
+235
+236        /*Task 2 Step 1: Import the concord file                                                                             */
+237        /*infile: 				LFS_PUMF_EPA_FGMD_variables.csv                                                              */
+238        /*output directory: 	Work                                                                                         */
+239        /*filename:				dictionary                                                                                   */
+240        /*                                                                                                                   */
+241        /*The provided headers were not usable or readable by SAS, somehow separated by carriage returns                     */
+242        /*over the first 11 rows. Data started on the 12th so that's where the import will begin extracting information.     */
+243
+244        proc import datafile= "&startlocation./LFS_PUMF_EPA_FGMD_variables.csv"
+245        	out = work.dictionary
+246        	dbms = CSV
+247        	replace;
+248        	getnames=no;
+249        	datarow=12;
+250        	guessingrows=10000;
+251
+252        run;
+NOTE: PROC IMPORT datafile=./LFS_PUMF_EPA_FGMD_variables.csv out=WORK.DICTIONARY
+
+46 rows created in WORK.DICTIONARY from ./LFS_PUMF_EPA_FGMD_variables.csv.
+NOTE: WORK.DICTIONARY data set was successfully created.
+253
+254        /*Task 2 Step 2: Fix the layout of the provided Concord                                                              */
+255        /*Data step                                                                                                          */
+256        /*infile:		work.Dictionary                                                                                 	 */
+257        /*outfile:		work.Dictionary1                                                                                     */
+258        /*                                                                                                                   */
+259        /*Variable spacing on the provided concordance was horrific, merging to the file was impossible in the               */
+260        /*original layout. There were null values in the rows supposed to be detailing the variable names                    */
+261        /*associated with the codes and descriptions.                                                                        */
+262        /*This step creates a new variable VARNAME based off of the column describing the variable names on the              */
+263        /*data file(s). It retains its value over the blank fields creating the appropriate specified design.                */
+264
+265        data dictionary1;
+266        	set dictionary;
+267        	retain VARNAME;
+268        	if var5 ne '' then VARNAME=var5;
+269        run;
+NOTE: DATA WORK.DICTIONARY1
+
+
+NOTE: There were 46 observations read from the data set WORK.DICTIONARY.
+NOTE: The data set WORK.DICTIONARY1 has 46 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+270
+271        /*Task 2 Step 3: Rename and reorient the requested mapping (concordance) tables                                      */
+272        /*Macro function                                                                                                     */
+273        /*Macro Name:		map_xfrm                                                                                         */
+274        /*Arguments:		column - name of the variable to make the concordance table and name of outgoing table           */
+275        /*Inputs:			work.dictionary1                                                                                 */
+276        /*Outputs:		work.<column> as defined in the arguement of the function                                            */
+277        /*                                                                                                                   */
+278        /*Datasets in the work directory named: naics_21, prov, educ, noc_40, and age_12 correspond to the specifications    */
+279        /*provided in the exam document.                                                                                     */
+280        /*                                                                                                                   */
+281        /*This function takes the corrected dictionary above and produces a concordance table for the specified              */
+282        /*variable defined by the criteria listed below.                                                                     */
+283        /*                                                                                                                   */
+284        /*Col Name 	Data Type 		Notes                                                                                    */
+285        /*code 		Int 			Code value                                                                               */
+286        /*en_label 	String 			English labels pertaining to the code value                                              */
+287        /*fr_label 	String 			French labels pertaining to the code value                                               */
+288
+289        %macro map_xfrm (column);
+290        data &column.;
+291        	set dictionary1;
+292        /*	this takes out the junk lines with no codes associated with it*/
+293        	if UPCASE (VARNAME) = UPCASE ("&column.") and var12 ne '';
+294        /*	some codes are strings in the document, this resets them to ints as per the requirements*/
+295        	code = input (var12, Best12.);
+296        	en_label = var13;
+297        	fr_label = var14;
+298        	keep code en_label fr_label;
+299        run;
+300        %mend;
+301        /*call the function for each specified variable*/
+302        %map_xfrm (naics_21);
+NOTE: DATA WORK.NAICS_21
+
+
+NOTE: There were 46 observations read from the data set WORK.DICTIONARY1.
+NOTE: The data set WORK.NAICS_21 has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+303        %map_xfrm (prov);
+NOTE: DATA WORK.PROV
+
+
+NOTE: There were 46 observations read from the data set WORK.DICTIONARY1.
+NOTE: The data set WORK.PROV has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+304        %map_xfrm (educ);
+NOTE: DATA WORK.EDUC
+
+
+NOTE: There were 46 observations read from the data set WORK.DICTIONARY1.
+NOTE: The data set WORK.EDUC has 7 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+305        %map_xfrm (noc_40);
+NOTE: DATA WORK.NOC_40
+
+
+NOTE: There were 46 observations read from the data set WORK.DICTIONARY1.
+NOTE: The data set WORK.NOC_40 has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+306        %map_xfrm (age_12);
+NOTE: DATA WORK.AGE_12
+
+
+NOTE: There were 46 observations read from the data set WORK.DICTIONARY1.
+NOTE: The data set WORK.AGE_12 has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+307
+308
+309        /*TASK 3*/
+310        /*Append the 9 month's worth of data and create a single table according to the specifications provided*/
+311
+312
+313        /*TASK3 Step1: collecting the 9 months of data together                                                             */
+314        /*REQUIREMENT - the files must be downloaded and placed in the directory as specified in the above variable         */
+315        /*startlocation. Link to the data can be found in the header. the files must be unzipped and all extracted in the   */
+316        /*single location.                                                                                                  */
+317        /*Macro function                                                                                                    */
+318        /*Macro Name:		input_data                                                                                      */
+319        /*Arguments:		none - expectation here is outlined in the exam documents for 9 months of data                  */
+320        /*Inputs:			LFS PUMF data labeled PUBMMYY.csv                                                               */
+321        /*Outputs:		work.PUBMMYY dataset for each month of the PUMF downloaded as specified in the exam                 */
+322        /*                                                                                                                  */
+323        /*iterates from 1 to 9 calling the import procedure to create individual monthly datasets pulling from the location */
+324        /*defined in the startlocation macrovariable																		*/
+325
+326        %macro input_data ();
+327        %do i = 1 %to 9;
+328        	proc import datafile="&startlocation/pub0&i.22.csv"
+329        		out = work.pub0&i.22
+330        		dbms = CSV
+331        		replace;
+332        		guessingrows=10000;
+333        	run;
+334        %end;
+335        %mend;
+336        %input_data ();
+NOTE: PROC IMPORT datafile=./pub0122.csv out=WORK.PUB0122
+
+10 rows created in WORK.PUB0122 from ./pub0122.csv.
+NOTE: WORK.PUB0122 data set was successfully created.
+NOTE: PROC IMPORT datafile=./pub0222.csv out=WORK.PUB0222
+
+10 rows created in WORK.PUB0222 from ./pub0222.csv.
+NOTE: WORK.PUB0222 data set was successfully created.
+NOTE: PROC IMPORT datafile=./pub0322.csv out=WORK.PUB0322
+
+10 rows created in WORK.PUB0322 from ./pub0322.csv.
+NOTE: WORK.PUB0322 data set was successfully created.
+NOTE: PROC IMPORT datafile=./pub0422.csv out=WORK.PUB0422
+
+10 rows created in WORK.PUB0422 from ./pub0422.csv.
+NOTE: WORK.PUB0422 data set was successfully created.
+NOTE: PROC IMPORT datafile=./pub0522.csv out=WORK.PUB0522
+
+10 rows created in WORK.PUB0522 from ./pub0522.csv.
+NOTE: WORK.PUB0522 data set was successfully created.
+NOTE: PROC IMPORT datafile=./pub0622.csv out=WORK.PUB0622
+
+10 rows created in WORK.PUB0622 from ./pub0622.csv.
+NOTE: WORK.PUB0622 data set was successfully created.
+NOTE: PROC IMPORT datafile=./pub0722.csv out=WORK.PUB0722
+
+10 rows created in WORK.PUB0722 from ./pub0722.csv.
+NOTE: WORK.PUB0722 data set was successfully created.
+NOTE: PROC IMPORT datafile=./pub0822.csv out=WORK.PUB0822
+
+10 rows created in WORK.PUB0822 from ./pub0822.csv.
+NOTE: WORK.PUB0822 data set was successfully created.
+NOTE: PROC IMPORT datafile=./pub0922.csv out=WORK.PUB0922
+
+10 rows created in WORK.PUB0922 from ./pub0922.csv.
+NOTE: WORK.PUB0922 data set was successfully created.
+337
+338        /*TASK3 Step 2                                                                                                      */
+339        /*Macro function                                                                                                    */
+340        /*Macro Name:		stack_data                                                                                      */
+341        /*Arguments:		none - expectation here is outlined in the exam documents for 9 months of data                  */
+342        /*Inputs:			9 datasets defined in the imput_data macro                                                      */
+343        /*output:			work.master_data                                                                                */
+344        /*                                                                                                                  */
+345        /*This step iterates through the 9 months of data and appends them to a single file									*/
+346
+347        %macro stack_data ();
+348        %do i = 1 %to 9;
+349        proc append base = master_data data= pub0&i.22;
+350        run;
+351        %end;
+352        %mend;
+353        %stack_data();
+NOTE: PROC APPEND base=WORK.MASTER_DATA data=WORK.PUB0122
+
+NOTE: Appending WORK.PUB0122 to WORK.MASTER_DATA.
+NOTE: BASE data set does not exist. DATA file is being copied to BASE file.
+NOTE: There were 10 observations read from the data set WORK.PUB0122.
+NOTE: The data set WORK.MASTER_DATA has 10 observations and 14 variables.
+NOTE: PROC APPEND base=WORK.MASTER_DATA data=WORK.PUB0222
+
+NOTE: Appending WORK.PUB0222 to WORK.MASTER_DATA.
+NOTE: There were 10 observations read from the data set WORK.PUB0222.
+NOTE: 10 observations added.
+NOTE: The data set WORK.MASTER_DATA has 20 observations and 14 variables.
+NOTE: PROC APPEND base=WORK.MASTER_DATA data=WORK.PUB0322
+
+NOTE: Appending WORK.PUB0322 to WORK.MASTER_DATA.
+NOTE: There were 10 observations read from the data set WORK.PUB0322.
+NOTE: 10 observations added.
+NOTE: The data set WORK.MASTER_DATA has 30 observations and 14 variables.
+NOTE: PROC APPEND base=WORK.MASTER_DATA data=WORK.PUB0422
+
+NOTE: Appending WORK.PUB0422 to WORK.MASTER_DATA.
+NOTE: There were 10 observations read from the data set WORK.PUB0422.
+NOTE: 10 observations added.
+NOTE: The data set WORK.MASTER_DATA has 40 observations and 14 variables.
+NOTE: PROC APPEND base=WORK.MASTER_DATA data=WORK.PUB0522
+
+NOTE: Appending WORK.PUB0522 to WORK.MASTER_DATA.
+NOTE: There were 10 observations read from the data set WORK.PUB0522.
+NOTE: 10 observations added.
+NOTE: The data set WORK.MASTER_DATA has 50 observations and 14 variables.
+NOTE: PROC APPEND base=WORK.MASTER_DATA data=WORK.PUB0622
+
+NOTE: Appending WORK.PUB0622 to WORK.MASTER_DATA.
+NOTE: There were 10 observations read from the data set WORK.PUB0622.
+NOTE: 10 observations added.
+NOTE: The data set WORK.MASTER_DATA has 60 observations and 14 variables.
+NOTE: PROC APPEND base=WORK.MASTER_DATA data=WORK.PUB0722
+
+NOTE: Appending WORK.PUB0722 to WORK.MASTER_DATA.
+NOTE: There were 10 observations read from the data set WORK.PUB0722.
+NOTE: 10 observations added.
+NOTE: The data set WORK.MASTER_DATA has 70 observations and 14 variables.
+NOTE: PROC APPEND base=WORK.MASTER_DATA data=WORK.PUB0822
+
+NOTE: Appending WORK.PUB0822 to WORK.MASTER_DATA.
+NOTE: There were 10 observations read from the data set WORK.PUB0822.
+NOTE: 10 observations added.
+NOTE: The data set WORK.MASTER_DATA has 80 observations and 14 variables.
+NOTE: PROC APPEND base=WORK.MASTER_DATA data=WORK.PUB0922
+
+NOTE: Appending WORK.PUB0922 to WORK.MASTER_DATA.
+NOTE: There were 10 observations read from the data set WORK.PUB0922.
+NOTE: 10 observations added.
+NOTE: The data set WORK.MASTER_DATA has 90 observations and 14 variables.
+354
+355
+356        /*Task3 Step 3*/
+357        /*Creation of a temporary dataset to manipulate for the design specified in the exam documentation*/
+358        data Master_data_temp;
+359        	set master_data;
+360        run;
+NOTE: DATA WORK.MASTER_DATA_TEMP
+
+
+NOTE: There were 90 observations read from the data set WORK.MASTER_DATA.
+NOTE: The data set WORK.MASTER_DATA_TEMP has 90 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+361
+362        /*TASK3 Step 4                                                                                                      */
+363        /*Macro function                                                                                                    */
+364        /*Macro Name:		ADD_VAR_DESC                                                                                    */
+365        /*Arguments:		T_VAR - variable for concordance swap                                                           */
+366        /*Inputs:			work.Master_data_temp                                                                           */
+367        /*output:			work.Master_data_temp                                                                           */
+368        /*                                                                                                                  */
+369        /*Due to type limitations in SAS the concordance requires merging in with a _temp variable to the dataset           */
+370        /*the concordance is linked through the dictionary by the associated variable as outlined in the exam specifications*/
+371        /*                                                                                                                  */
+372        /*Function performs a linkage to the concordance file and replaces the numeric listed in the dataset with           */
+373        /*the english description.                                                                                          */
+374        /*It does this for  LFSSTAT, SEX,FTPTMAIN                                                                           */
+375        %macro ADD_VAR_DESC(T_VAR);
+376        proc sql;
+377        	create table Master_data_temp as select a.*, b.var13 as &T_VAR._temp
+378        		from master_data_temp a left join dictionary1 b on a.&T_VAR = input (b.var12, best12.)
+379        		where upcase(b.varname) = upcase("&T_VAR.") and b.var12 ne '' ;
+380        quit;
+381
+382        data master_data_temp;
+383        	set master_data_temp;
+384        	drop &T_VAR.;
+385        run;
+386        data master_data_temp;
+387        	set master_data_temp;
+388        	RENAME &T_VAR._temp = &T_VAR.;
+389        run;
+390
+391        %mend;
+392
+393        %ADD_VAR_DESC (LFSSTAT);
+NOTE: PROC SQL 
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.MASTER_DATA_TEMP created, with 90 rows and 15 columns.
+NOTE: PROC SQL statement used.
+NOTE: DATA WORK.MASTER_DATA_TEMP
+
+
+NOTE: There were 90 observations read from the data set WORK.MASTER_DATA_TEMP.
+NOTE: The data set WORK.MASTER_DATA_TEMP has 90 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.MASTER_DATA_TEMP
+
+
+NOTE: There were 90 observations read from the data set WORK.MASTER_DATA_TEMP.
+NOTE: The data set WORK.MASTER_DATA_TEMP has 90 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+394        %ADD_VAR_DESC (SEX);
+NOTE: PROC SQL 
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.MASTER_DATA_TEMP created, with 90 rows and 15 columns.
+NOTE: PROC SQL statement used.
+NOTE: DATA WORK.MASTER_DATA_TEMP
+
+
+NOTE: There were 90 observations read from the data set WORK.MASTER_DATA_TEMP.
+NOTE: The data set WORK.MASTER_DATA_TEMP has 90 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.MASTER_DATA_TEMP
+
+
+NOTE: There were 90 observations read from the data set WORK.MASTER_DATA_TEMP.
+NOTE: The data set WORK.MASTER_DATA_TEMP has 90 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+395        %ADD_VAR_DESC (FTPTMAIN);
+NOTE: PROC SQL 
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.MASTER_DATA_TEMP created, with 90 rows and 15 columns.
+NOTE: PROC SQL statement used.
+NOTE: DATA WORK.MASTER_DATA_TEMP
+
+
+NOTE: There were 90 observations read from the data set WORK.MASTER_DATA_TEMP.
+NOTE: The data set WORK.MASTER_DATA_TEMP has 90 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.MASTER_DATA_TEMP
+
+
+NOTE: There were 90 observations read from the data set WORK.MASTER_DATA_TEMP.
+NOTE: The data set WORK.MASTER_DATA_TEMP has 90 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+396
+397
+398        /*TASK3 Step5                                                                                                       */
+399        /*Derived Variable Additions                                                                                        */
+400        /*Data Step Function                                                                                                */
+401        /*infile:		work.master_data_temp                                                                           */
+402        /*outfile:		work.master_data_temp                                                                               */
+403        /*                                                                                                                  */
+404        /*This step creates the derived variables based on the specifications outlined in the exam:                         */
+405        /*                                                                                                                  */
+406        /*QUARTER 		String		Derived Column � Bucket months into quarters                                            */
+407        /*VOLUNTARY_PT 	Boolean		Derived Column � TRUE if Part-time is voluntary else FALSE                              */
+408        /*                                                                                                                  */
+409        /*quarters are defined as JAN-MAR, APRIL-JUNE, JULY-SEPT, OCT-DEC which is derived from SURVMNTH on the file        */
+410        /*involuntary part time is defined by statscan to be an individual working PT due to                                */
+411        /*business conditions or the inability to find full-time work. This is described by the variable WHYPT.             */
+412        /*Options 6 and 7 outline involuntary PT while the first 5 options detail conditions where STATCAN                  */
+413        /*deems it voluntary.                                                                                               */
+414
+415        data master_data_temp;
+416        	set master_data_temp;
+417        	if 1 le SURVMNTH le 3 then QUARTER = "Q1";
+418        	else if 4 le SURVMNTH le 6 then QUARTER = "Q2";
+419        	else if 7 le SURVMNTH le 9 then QUARTER = "Q3";
+420        	else if 10 le SURVMNTH le 12 then QUARTER = "Q4";
+421
+422        	if whypt in (1:5) then VOLUNTARY_PT = 1; else VOLUNTARY_PT = 0;
+423        run;
+NOTE: DATA WORK.MASTER_DATA_TEMP
+
+
+NOTE: There were 90 observations read from the data set WORK.MASTER_DATA_TEMP.
+NOTE: The data set WORK.MASTER_DATA_TEMP has 90 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+424
+425
+426        /*TASK3 Step6*/
+427        /*Data step */
+428        /*infile:			work.master_data_temp*/
+429        /*outfile:		work.Master_data_revised*/
+430
+431        /*This datastep reorders the variables and keeps only the ones listed in the specifications.*/
+432        /*master_data_revised reflects the final output for task3.*/
+433
+434        data Master_data_revised;
+435
+436        	retain
+437        		SURVMNTH
+438        		LFSSTAT
+439        		PROV
+440        		AGE_12
+441        		SEX
+442        		EDUC
+443        		NAICS_21
+444        		NOC_10
+445        		NOC_40
+446        		COWMAIN
+447        		FTPTMAIN
+448        		QUARTER
+449        		VOLUNTARY_PT
+450        	;
+451        	set master_data_temp;
+452        	keep
+453        		SURVMNTH
+454        		LFSSTAT
+455        		PROV
+456        		AGE_12
+457        		SEX
+458        		EDUC
+459        		NAICS_21
+460        		NOC_10
+461        		NOC_40
+462        		COWMAIN
+463        		FTPTMAIN
+464        		QUARTER
+465        		VOLUNTARY_PT
+466        	;
+467        run;
+NOTE: DATA WORK.MASTER_DATA_REVISED
+
+
+NOTE: There were 90 observations read from the data set WORK.MASTER_DATA_TEMP.
+NOTE: The data set WORK.MASTER_DATA_REVISED has 90 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+468
+469
+470        /*PART4*/
+471        /*Analysis*/
+472
+473        /*Part4,1 Step1                                                                                                        */
+474        /*PROC SQL summary statistics                                                                                       */
+475        /*Inputs:			work.Master_data_temp                                                                           */
+476        /*output:			work.part4_1_1                                                                                  */
+477        /*Var Created:	MTHWGT Total weight of eligible workers by month                                                    */
+478        /*                                                                                                                  */
+479        /*This step defines the denominator of people who are eligible to work by the provided weight var. It               */
+480        /*removes any records where  lfsstat is "Not in labour force". It then SUMS the total denominator                   */
+481        /*for a given month into the variable MTHWGT.																		*/
+482
+483        proc sql;
+484        	create table part4_1_1 as select *, SUM(FINALWT) as MTHWGT from master_data_temp  where  lfsstat   ne "Not in labour force" group by SURVMNTH;
+485        quit;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.PART4_1_1 created, with 79 rows and 17 columns.
+NOTE: PROC SQL statement used.
+486
+487        /*Part4.1 Step2                                                                                                       */
+488        /*PROC SQL summary statistics                                                                                       */
+489        /*Inputs:			work.part4_1_1                                                                                  */
+490        /*output:			work.part4_1_2                                                                                  */
+491        /*Var Created:	M_UNEMP Rate in % of unemployed records by month                                                    */
+492        /*                                                                                                                  */
+493        /*This step calculates the unemployment rate by month based on the denominators defined in step2.                   */
+494        /*It is the sum of FINALWT in each month of records defined by LFSSTAT to be "Unemployed", which is                 */
+495        /*divided by that month's denominator's total weight, MTHWGHT,then multiplied by 100 to represent a                 */
+496        /*percentage.                                                                                                       */
+497
+498        proc sql;
+499        	create table part4_1_2 as select distinct quarter, (SUM(FINALWT)/MTHWGT*100) as M_UNEMP, MTHWGT
+500        		from part4_1_1 where  lfsstat   = "Unemployed" group by SURVMNTH;
+501        quit;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.PART4_1_2 created, with 7 rows and 3 columns.
+NOTE: PROC SQL statement used.
+502
+503        /*Part4.1 Step3                                                                                                      */
+504        /*PROC SQL summary statistics                                                                                      */
+505        /*Inputs:			work.part4_1_2                                                                                 */
+506        /*output:			work.part4_1_3                                                                                 */
+507        /*Var Created:	Q_UNEMP Rate in % of unemployed records by Quarter                                                 */
+508        /*                                                                                                                 */
+509        /*Summing the rates from the previous step as defined in monthly unemployment, M_UNEMP, for each quarter           */
+510        /*then dividing by 3, the number of months in each quarter, we get the quarterly unemployment rate.                */
+511        /*                                                                                                                 */
+512        /*This dataset represents the result for PART4 question 1                                                          */
+513        /*                                                                                                                 */
+514        /*NOTE: the quarters could be defined further by ratio of days within each and forming a weighted                  */
+515        /*mean for a more accurate result.                                                                                 */
+516
+517        proc sql;
+518        	create table part4_1_3 as select distinct quarter, round (SUM(M_UNEMP)/3,.01) as Q_UNEMP from part4_1_2
+519        	group by quarter;
+520        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.PART4_1_3 created, with 3 rows and 2 columns.
+NOTE: PROC SQL statement used.
+521
+522        /*Part4.2 Step1                                                                                                    */
+523        /*PROC SQL summary statistics                                                                                      */
+524        /*Inputs:			work.master_data_temp                                                                          */
+525        /*output:			work.part4_2_1                                                                                 */
+526        /*Var Created:		M_PROVWGT denominator weight of 15-29 year olds by month by  province                          */
+527        /*                                                                                                                 */
+528        /*The data is subsetted by those records having a value in the variable age_6 which is only populated by those     */
+529        /*respondents aged 15-29. As the file's weighting is calculated monthly the denominator must be calculated for     */
+530        /*each month. This is further grouped by province to create a denominator variable M_PROVWGT representing          */
+531        /*the total 15-29 year olds in each province in each month.                                                        */
+532
+533        proc sql;
+534        	create table part4_2_1 as select *, SUM(FINALWT) as M_PROVWGT from master_data_temp  where age_6 ne . group by SURVMNTH , PROV ;
+535        quit;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.PART4_2_1 created, with 66 rows and 17 columns.
+NOTE: PROC SQL statement used.
+536
+537        /*Part4.2 Step2                                                                                                    */
+538        /*PROC SQL summary statistics                                                                                      */
+539        /*Inputs:			work.part4_2_1                                                                                 */
+540        /*output:			work.part4_2_2                                                                                 */
+541        /*Var Created:	M_PROVEDU rate of postsecondary + educated 15-29 year olds by month by province                    */
+542        /*                                                                                                                 */
+543        /*The weights of the individuals having a value in the EDUC variable of 4,5,or 6 are summed here.                  */
+544        /*This variable accounts for any records with post secondary+ education. They are summed by month and by year      */
+545        /*and divided by their corresponding monthly provincial weight as defined in part4_2_1. This creates the education */
+546        /*rate by month for 15-29 year olds, M_PROVEDU.                                                                    */
+547
+548        proc sql;
+549        	create table part4_2_2 as select distinct prov,SURVMNTH, (SUM(FINALWT)/M_PROVWGT*100) as M_PROVEDU  from part4_2_1 where educ in (4,5,6) group by SURVMNTH, PROV ;
+550        quit;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.PART4_2_2 created, with 24 rows and 3 columns.
+NOTE: PROC SQL statement used.
+551
+552        /*Part4.2 Step3                                                                                                    */
+553        /*PROC SQL summary statistics                                                                                      */
+554        /*Inputs:			work.part4_2_2                                                                                 */
+555        /*output:			work.part4_2_3                                                                                 */
+556        /*Var Created:	PROVEDU rate of postsecondary + educated 15-29 year olds by month by province for first 3Q of 2022 */
+557        /*                                                                                                                 */
+558        /*Averaging the monthly education rate accross the 9 months provided we create the variable PROVEDU.               */
+559        /*This represents the % of respondents aged 15-29 who have post secondary+ education.                              */
+560        /*This dataset represents the result for PART4 question 2*/
+561        proc sql;
+562        	create table part4_2_3 as select distinct prov,round(SUM(M_PROVEDU)/9,.01) as PROVEDU  from part4_2_2  group by PROV ;
+563        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.PART4_2_3 created, with 5 rows and 2 columns.
+NOTE: PROC SQL statement used.
+564
+565
+566
+567        /*Part4.3 Step1                    */
+568        /*PROC SQL summary statistics      */
+569        /*Inputs:			work.master_data_temp */
+570        /*output:			work.part4_3_1 */
+571        /*Var Created:	M_INDWGT denominator weight by industry by month*/
+572        /**/
+573        /*Weights are calculated by month, so denominators need to be calculated by months. We sum the*/
+574        /*weights of each of the industries as defined in the NAICS_21 variable by month and output them into */
+575        /*M_INDWGT monthly industry weight*/
+576
+577        proc sql;
+578        	create table part4_3_1 as select *, SUM(FINALWT) as M_INDWGT from master_data_temp  group by SURVMNTH, naics_21;
+579        quit;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.PART4_3_1 created, with 90 rows and 17 columns.
+NOTE: PROC SQL statement used.
+580
+581        /*Part4.3 Step2                    */
+582        /*PROC SQL summary statistics      */
+583        /*Inputs:			work.part4_3_1 */
+584        /*output:			work.part4_3_2 */
+585        /*Var Created:	IND_M_INV_PT involuntary PT rate by month by industry*/
+586        /**/
+587        /*STATCAN defines involuntary part time having WHYPT = 6,7. Summing the individuals by month, by industry*/
+588        /*then dividing by the denominator weight and multiplying by 100 gets us the rate involuntary parttime */
+589        /*unemployment by month by industry,IND_M_INV_PT*/
+590
+591
+592        proc sql;
+593        	create table part4_3_2 as select distinct naics_21,SURVMNTH, (SUM(FINALWT)/M_INDWGT*100) as IND_M_INV_PT from part4_3_1
+594        		where whypt in (6,7) group by SURVMNTH, naics_21;
+595        quit;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.PART4_3_2 created, with 9 rows and 3 columns.
+NOTE: PROC SQL statement used.
+596
+597        /**/
+598        /*Part4.3 Step3                    */
+599        /*PROC SQL summary statistics      */
+600        /*Inputs:			work.part4_3_2 */
+601        /*output:			work.part4_3_3 */
+602        /*Var Created:	IND_INV_PT involuntary PT rate by industry for first 9 months of 2022*/
+603        /**/
+604        /**/
+605        /*Averaging the monthly involuntary PT rate accross the 9 months provided we create the variable IND_INV_PT.               */
+606        /*This represents the % involuntary PT rate by industry for first 9 months of 2022.                              */
+607
+608
+609        proc sql;
+610        	create table part4_3_3 as select distinct naics_21, round( (SUM(IND_M_INV_PT)/9),.01) as IND_INV_PT
+611        		from part4_3_2  group by  naics_21;
+612        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.PART4_3_3 created, with 4 rows and 2 columns.
+NOTE: PROC SQL statement used.
+613
+614        /*Part4.3 Step4*/
+615        /*proc sort + data step*/
+616        /*inputs:			part4_3_3*/
+617        /**/
+618        /*to find the top 5 we need to sort by descending rate of IND_INV_PT then take the top 5 results.*/
+619        /*data set part4_3_4 represents the result for this question*/
+620        /**/
+621        proc sort data = part4_3_3;
+622        by  descending IND_INV_PT;
+623        run;
+NOTE: PROC SORT data=WORK.PART4_3_3
+
+NOTE: There were 4 observations read from the data set WORK.PART4_3_3.
+NOTE: The data set WORK.PART4_3_3 has 4 observations and 2 variables.
+NOTE: PROC SORT statement used.
+624
+625        data part4_3_4;
+626        	set part4_3_3;
+627        	if _N_ <=5;
+628        run;
+NOTE: DATA WORK.PART4_3_4
+
+
+NOTE: There were 4 observations read from the data set WORK.PART4_3_3.
+NOTE: The data set WORK.PART4_3_4 has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+629
+630
+631        /*PART 5*/
+632
+633        /*Part5 Step1                    */
+634        /*PROC SQL summary statistics      */
+635        /*Inputs:			work.master_data_temp */
+636        /*output:			work.part5_1_1 */
+637        /*Var Created:		TOTEMPWGT total denominator of employed individuals by month*/
+638        /**/
+639        /**/
+640        /*Summing the weights of the individuals working (where LFSSTAT is not "Not in labour force")*/
+641        /*by month we get the denominator of working people by month*/
+642
+643        proc sql;
+644        	create table part5_1_1 as select *, SUM(FINALWT) as TOTEMPWGT from master_data_temp  where  lfsstat   ne "Not in labour force" group by SURVMNTH;
+645        quit;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.PART5_1_1 created, with 79 rows and 17 columns.
+NOTE: PROC SQL statement used.
+646
+647        /*Part5 Step2                    */
+648        /*PROC SQL summary statistics      */
+649        /*Inputs:			work.part5_1_1 */
+650        /*output:			work.part5_1_2 */
+651        /*Var Created:		M_SEXEMP_RATE  rate of employed individuals by sex by month*/
+652        /**/
+653        /**/
+654        /*summing the weights by sex by month then dividing by the total working that month times 100 gets us the rate */
+655        /*of employment by sex by month.*/
+656
+657
+658        proc sql;
+659        	create table part5_1_2 as select distinct sex ,SURVMNTH, (SUM(FINALWT)/TOTEMPWGT*100) as M_SEXEMP_RATE from part5_1_1 group by SURVMNTH,sex ;
+660        quit;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.PART5_1_2 created, with 18 rows and 3 columns.
+NOTE: PROC SQL statement used.
+661
+662        /*Part5 Step3                    */
+663        /*PROC SQL summary statistics      */
+664        /*Inputs:			work.part5_1_2 */
+665        /*output:			work.part5_1_3 */
+666        /*Var Created:		SEXEMP_RATE  rate of employed individuals by sex in first 9 months of 2022*/
+667        /**/
+668        /**/
+669        /*averaging the rate employed by sex over the 9 months of data gets us the employment rate by sex*/
+670        /*for the first 9 months of 2022*/
+671
+672
+673
+674        proc sql;
+675        	create table part5_1_3 as select distinct sex , round((SUM(M_SEXEMP_RATE)/9),.01) as SEXEMP_RATE from part5_1_2 group by sex ;
+676        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.PART5_1_3 created, with 2 rows and 2 columns.
+NOTE: PROC SQL statement used.
+677

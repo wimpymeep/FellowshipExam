@@ -1,0 +1,24 @@
+{
+  "_captured_at": "2026-12-04T17:49:18.746831Z",
+  "_captured_run_id": "r_18c6f6b52a4e4d59a14bfc2eca2f4fbe",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.MASTER_DATA has 90 observations and 14 variables.",
+    "NOTE: Table WORK.PART4_1_3 created, with 3 rows and 2 columns.",
+    "NOTE: WORK.PUB0922 data set was successfully created.",
+    "NOTE: Table WORK.PART5_1_3 created, with 2 rows and 2 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.",
+      "This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.",
+      "This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem."
+    ]
+  }
+}

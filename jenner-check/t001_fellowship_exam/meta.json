@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_fellowship_exam",
+  "source_file": "fellowship exam.sas",
+  "source_blob_sha": "34e9db432a6cdbdcdce8eafad30c173fea15a336",
+  "source_commit": "d2b1683b64ce57079f3c9721541fbd5cbc235893",
+  "notes": "Full Stream 2 exam script (concordance import, map_xfrm/input_data/stack_data/ADD_VAR_DESC macros, quarterly/provincial/industry/sex rates). StatCan LFS PUMF files are not in the repo, so autoexec.sas writes small stand-in CSVs in the same layout; script.sas differs from the original only in StartLocation and the two path separators."
+}
